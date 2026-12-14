@@ -28,10 +28,10 @@ For each existing [action plugin](https://github.com/ika-rwth-aachen/event_detec
 
 | Example                                                                        | Analysis Rule | Description                                                                                       |
 | ------------------------------------------------------------------------------ | ------------- | ------------------------------------------------------------------------------------------------- |
-| [Recording on request](./event_detector_bag_recording/recording_on_request/)   | `RecordBagRule` | Records selected topics of a requested time window from a played ROS 2 bagfile to a new bagfile   |
+| [Recording on request](./event_detector_bag_recording/recording_on_request/)   | [`RecordBagRule`](https://github.com/ika-rwth-aachen/event_detector_bag_recording/tree/main/event_detector_bag_recording_plugin/include/event_detector_bag_recording_plugin/rules/record_bag) | Records selected topics of a requested time window from a played ROS 2 bagfile to a new bagfile   |
 
 ### event_detector_recording_trigger
 
 | Example                                                                                         | Analysis Rule                | Description                                                                                                        |
 | ----------------------------------------------------------------------------------------------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| [Proximity-triggered recording](./event_detector_recording_trigger/proximity_triggered_recording/) | `BagRecordingProximityRule` | Triggers a bag recording whenever two vehicles come within a configured distance of each other |
+| [Proximity-triggered recording](./event_detector_recording_trigger/proximity_triggered_recording/) | [`BagRecordingProximityRule`](https://github.com/ika-rwth-aachen/event_detector_recording_trigger/tree/main/event_detector_recording_trigger_plugin/include/event_detector_recording_trigger_plugin/rules/bag_recording_proximity) | Triggers a bag recording whenever two vehicles come within a configured distance of each other |

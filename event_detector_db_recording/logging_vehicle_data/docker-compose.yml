@@ -32,7 +32,7 @@ services:
     command: ros2 bag play -l -r 0.5 /home/dockeruser/ws/bagfiles/event_detector_db_recording/rosbag --clock
 
   event-detector-db-recording:
-    image: rwthika/event_detector_db_recording:latest
+    image: ghcr.io/ika-rwth-aachen/event_detector_db_recording:v1.0.1
     depends_on:
       mongodb:
         condition: service_started
