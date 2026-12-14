@@ -1,6 +1,6 @@
 ## Proximity-triggered recording | `event_detector_recording_trigger`
 
-This example tests the event detector with the recording trigger plugin, running alongside an [`event_detector_bag_recording`](https://github.com/ika-rwth-aachen/event_detector_bag_recording) node. It plays a ROS 2 bagfile containing the poses, point clouds, images, and object lists of two vehicles. The recording trigger plugin evaluates the `BagRecordingProximityRule` on the two vehicle poses; whenever the vehicles come within `max_distance_to_start_recording` of each other, it triggers the bag recording node to record the [configured topics](event_detector_recording_trigger_plugin.params.yml) into a new ROS 2 bagfile. Both the original and the recorded ROS 2 bagfile are visualized in RViz.
+This example tests the event detector with the recording trigger plugin, running alongside an [`event_detector_bag_recording`](https://github.com/ika-rwth-aachen/event_detector_bag_recording) node. It plays a ROS 2 bagfile containing the poses, point clouds, images, and object lists of two vehicles. The recording trigger plugin evaluates the `BagRecordingProximityRule` on the two vehicle poses; whenever the vehicles come within `max_distance_to_start_recording` of each other, it triggers the bag recording node to record the [configured topics](config/event_detector_recording_trigger_plugin.params.yml) into a new ROS 2 bagfile. Both the original and the recorded ROS 2 bagfile are visualized in RViz.
 
 ### Quick Start
 

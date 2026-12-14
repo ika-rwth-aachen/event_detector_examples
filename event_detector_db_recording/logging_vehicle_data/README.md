@@ -21,7 +21,7 @@ This example plays a ROS bag file and records all data on selected topics to a M
 1. Check out the database contents by visiting the *Mongo Express* web GUI at [`http://localhost:8081`](http://localhost:8081).
     - Log in using username `example` and password `example`.
     - View the `db` database.
-    - Find the recorded data in different collections of the database.  
+    - Find the recorded data in different collections of the database.
         <img src="./assets/db-collections.png" alt="mongo-express" height="250"/>
         <img src="./assets/db-document.png" alt="mongo-express" height="250"/>
     - Find `.pcd` files for the *large data* point clouds in a Docker volume.

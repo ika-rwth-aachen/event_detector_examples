@@ -9,7 +9,7 @@ services:
       event-detector-bag-recording:
         condition: service_started
     volumes:
-      - ./event_detector_recording_trigger_plugin.params.yml:/docker-ros/ws/install/event_detector_recording_trigger_plugin/share/event_detector_recording_trigger_plugin/config/params.yml
+      - ./config/event_detector_recording_trigger_plugin.params.yml:/docker-ros/ws/install/event_detector_recording_trigger_plugin/share/event_detector_recording_trigger_plugin/config/params.yml
     command: ros2 launch event_detector_recording_trigger_plugin event_detector_recording_trigger_plugin.launch.py
 
   # Start the event detector with bag recording plugin
@@ -18,7 +18,7 @@ services:
     environment:
       - RMW_IMPLEMENTATION=rmw_fastrtps_cpp
     volumes:
-      - ./event_detector_bag_recording_plugin.params.yml:/docker-ros/ws/install/event_detector_bag_recording_plugin/share/event_detector_bag_recording_plugin/config/params.yml
+      - ./config/event_detector_bag_recording_plugin.params.yml:/docker-ros/ws/install/event_detector_bag_recording_plugin/share/event_detector_bag_recording_plugin/config/params.yml
       - ./rosbags-saved:/rosbags-saved
     command: ros2 launch event_detector_bag_recording_plugin event_detector_bag_recording_plugin.launch.py
 
@@ -37,7 +37,7 @@ services:
               capabilities: [gpu]
     volumes:
       - /tmp/.X11-unix:/tmp/.X11-unix
-      - ./ros2.original.rviz:/ros2.original.rviz
+      - ./config/ros2.original.rviz:/ros2.original.rviz
     command: rviz2 -d /ros2.original.rviz --ros-args --remap _log_disable_rosout:=true -p use_sim_time:=true
 
   # Play the original rosbag from which we want to record a subset
@@ -64,7 +64,7 @@ services:
       - saved-rosbag
     volumes:
       - ./rosbags-saved:/rosbags-saved
-      - ./find_and_play_rosbags.sh:/find_and_play_rosbags.sh
+      - ./scripts/find_and_play_rosbags.sh:/find_and_play_rosbags.sh
     command: bash /find_and_play_rosbags.sh
 
   # Visualize the playback of the recorded rosbag
@@ -84,7 +84,7 @@ services:
       - saved-rosbag
     volumes:
       - /tmp/.X11-unix:/tmp/.X11-unix
-      - ./ros2.recorded.rviz:/ros2.recorded.rviz
+      - ./config/ros2.recorded.rviz:/ros2.recorded.rviz
     command: rviz2 -d /ros2.recorded.rviz --ros-args --remap _log_disable_rosout:=true -p use_sim_time:=true
 
 # Make sure that ros2-bag-play-saved and ros2-monitoring-saved can only communicate with each other
