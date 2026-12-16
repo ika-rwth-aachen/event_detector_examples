@@ -2,7 +2,7 @@ services:
 
   # Trigger the recording of a rosbag
   ros2-bag-record-trigger:
-    image: rwthika/event_detector_bag_recording:latest
+    image: ghcr.io/ika-rwth-aachen/event_detector_bag_recording:v1.1.2
     environment:
       - RMW_IMPLEMENTATION=rmw_fastrtps_cpp
     depends_on:
@@ -19,7 +19,7 @@ services:
 
   # Start the event detector with bag recording plugin
   event-detector-bag-recording:
-    image: rwthika/event_detector_bag_recording:latest
+    image: ghcr.io/ika-rwth-aachen/event_detector_bag_recording:v1.1.2
     environment:
       - RMW_IMPLEMENTATION=rmw_fastrtps_cpp
     volumes:
@@ -29,7 +29,7 @@ services:
 
   # Visualize the original rosbag
   ros2-monitoring-original:
-    image: ghcr.io/openads-project/monitoring:latest
+    image: ghcr.io/openads-project/monitoring:v26.12.14
     environment:
       - RMW_IMPLEMENTATION=rmw_fastrtps_cpp
       - DISPLAY
@@ -59,7 +59,7 @@ services:
 
   # Wait for a rosbag to be recorded, then start playing it
   ros2-bag-play-saved:
-    image: rwthika/event_detector_bag_recording:latest
+    image: ghcr.io/ika-rwth-aachen/event_detector_bag_recording:v1.1.2
     environment:
       - RMW_IMPLEMENTATION=rmw_fastrtps_cpp
     depends_on:
@@ -74,7 +74,7 @@ services:
 
   # Visualize the playback of the recorded rosbag
   ros2-monitoring-saved:
-    image: ghcr.io/openads-project/monitoring:latest
+    image: ghcr.io/openads-project/monitoring:v26.12.14
     environment:
       - RMW_IMPLEMENTATION=rmw_fastrtps_cpp
       - DISPLAY

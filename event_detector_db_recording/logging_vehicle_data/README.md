@@ -10,6 +10,7 @@ This example plays a ROS bag file and records all data on selected topics to a M
 
 1. Start the database, the database viewer, the event detector, and the data playback.
     ```bash
+    # event_detector_db_recording/logging_vehicle_data
     docker compose up
     ```
 1. Look out for log messages of the following kind, indicating the successful database storage.
@@ -29,7 +30,7 @@ This example plays a ROS bag file and records all data on selected topics to a M
         docker run --rm -it \
           -v logging_vehicle_data_db-large-data:/large_data \
           -w /large_data \
-            ghcr.io/ika-rwth-aachen/event_detector_db_recording:v1.0.1 \
+            ghcr.io/ika-rwth-aachen/event_detector_db_recording:v1.1.2 \
               find . -name "*.pcd"
         ```
 1. Shut down all containers and remove all stored data.

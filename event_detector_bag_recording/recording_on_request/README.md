@@ -5,6 +5,8 @@ This example tests the event detector with the bag recording plugin. It plays a 
 ### Quick Start
 
 ```bash
+# event_detector_bag_recording/recording_on_request
+xhost +local:
 docker compose up
 ```
 

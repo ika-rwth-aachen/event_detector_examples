@@ -5,6 +5,8 @@ This example tests the event detector with the recording trigger plugin, running
 ### Quick Start
 
 ```bash
+# event_detector_recording_trigger/proximity_triggered_recording
+xhost +local:
 docker compose up
 ```
 

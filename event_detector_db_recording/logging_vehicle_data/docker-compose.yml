@@ -32,14 +32,16 @@ services:
     command: ros2 bag play -l -r 0.5 /home/dockeruser/ws/bagfiles/event_detector_db_recording/rosbag --clock
 
   event-detector-db-recording:
-    image: ghcr.io/ika-rwth-aachen/event_detector_db_recording:v1.0.1
+    image: ghcr.io/ika-rwth-aachen/event_detector_db_recording:v1.1.2
+    environment:
+      - RMW_IMPLEMENTATION=rmw_fastrtps_cpp
     depends_on:
       mongodb:
         condition: service_started
     # delay launch to ensure that mongodb is ready
     command: /bin/sh -c "sleep 3 && ros2 launch event_detector_db_recording_plugin event_detector_db_recording_plugin.launch.py"
     volumes:
-      - ./config/event_detector/config.yml:/docker-ros/ws/install/event_detector_db_recording_plugin/share/event_detector_db_recording_plugin/config/params.yml
+      - ./config/event_detector_db_recording_plugin.params.yml:/docker-ros/ws/install/event_detector_db_recording_plugin/share/event_detector_db_recording_plugin/config/params.yml
       - db-large-data:/event_detector/db/large_data
     healthcheck: # shut down once rosbag-play has finished
       test: ping -c 1 rosbag-play || kill 1
