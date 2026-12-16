@@ -1,7 +1,7 @@
 event_detector_db_recording_plugin:
   ros__parameters:
 
-    use_sim_time: false
+    use_sim_time: true
     startup_state: 3
 
     buffer:
